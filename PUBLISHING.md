@@ -30,7 +30,7 @@ Initial unofficial NeoForge 1.21.1 build. Adapted Atlantis build and APIs for Ne
 **Category:** Addons / Map and Information (choose the closest available)  
 **License:** MIT  
 **Source / issues:** https://github.com/Tayranor/pixelmon-neoforge-community-ports  
-**Current release file:** `sharkscope-2.1.2.jar`
+**Current release file:** `sharkscope-2.1.3.jar`
 **Required dependency:** Atlantis Development Community Port.
 
 ### Description
@@ -48,6 +48,7 @@ Community fixes are welcome. Maintenance and future-version support are best eff
 ### File changelog
 
 Version 2.1.2: replaced expanding screen-space target rectangles with stable 3D corner markers, fixed markers disappearing during camera movement, and added separate Master Loot and Beast Loot tracking in loaded chunks up to 512 blocks away.
+Version 2.1.3: added a "Not in Pokédex" radar category for wild Pokémon the current player has not caught, using Pixelmon's synchronized client Pokédex.
 
 Version 2.1.1: excluded player-owned Pokémon from radar results and fixed custom tracking so only explicitly selected species match.
 

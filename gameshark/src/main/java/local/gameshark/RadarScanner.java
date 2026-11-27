@@ -7,6 +7,7 @@ import com.pixelmonmod.pixelmon.entities.WormholeEntity;
 import com.pixelmonmod.pixelmon.entities.npcs.NPC;
 import com.pixelmonmod.pixelmon.entities.pixelmon.PixelmonEntity;
 import com.pixelmonmod.pixelmon.api.npc.interaction.result.type.PlayerStartNPCBattleInteractionResult;
+import com.pixelmonmod.pixelmon.client.storage.ClientStorageManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -34,6 +35,7 @@ public final class RadarScanner {
     public static List<Hit> scan(Minecraft mc, RadarSettings settings) {
         if (mc.player == null || mc.level == null) return List.of();
         Player player = mc.player;
+        var pokedex = settings.enabled.contains(Mode.NOT_IN_POKEDEX) ? ClientStorageManager.pokedex() : null;
         var hits = new ArrayList<Hit>();
         int radius2 = settings.radius * settings.radius;
         for (Entity entity : mc.level.entitiesForRendering()) {
@@ -45,6 +47,8 @@ public final class RadarScanner {
                 String name = pokemon.getSpecies().getName();
                 if (pixelmon.isLegendary()) add(hits, settings, Mode.LEGENDARIES, name, entity.blockPosition(), player, entity);
                 if (pokemon.isShiny()) add(hits, settings, Mode.SHINIES, name, entity.blockPosition(), player, entity);
+                if (pokedex != null && !pokedex.hasCaught(pokemon))
+                    add(hits, settings, Mode.NOT_IN_POKEDEX, name, entity.blockPosition(), player, entity);
                 if (pixelmon.isBossPokemon() || pokemon.isBoss()) add(hits, settings, Mode.BOSSES, name, entity.blockPosition(), player, entity);
                 if (pokemon.getSpecies().isUltraBeast()) add(hits, settings, Mode.ULTRA_BEASTS, name, entity.blockPosition(), player, entity);
                 if (!pokemon.isDefaultPalette() && !pokemon.isShiny()) add(hits, settings, Mode.SPECIAL_PALETTES, name, entity.blockPosition(), player, entity);

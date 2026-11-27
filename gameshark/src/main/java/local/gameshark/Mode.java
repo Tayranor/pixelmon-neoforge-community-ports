@@ -6,6 +6,7 @@ import java.util.Locale;
 public enum Mode {
     LEGENDARIES("Legendaries", 0xF6BD38),
     SHINIES("Shinies", 0xFF69B4),
+    NOT_IN_POKEDEX("Not in Pokédex", 0x56E878),
     BOSSES("Bosses", 0x4AA4FF),
     ULTRA_BEASTS("Ultra Beasts", 0xB747FF),
     SPECIAL_PALETTES("Special palettes", 0xCC34EB),
